@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering AVL Trees - CS Lesson 101</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #212121;
+            --primary-blue: #0056b3; /* ADA Compliant Blue */
+            --focus-outline: #ff8c00;
+            --tooltip-bg: #333333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 { color: var(--primary-blue); }
+
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary-blue);
+            cursor: help;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--tooltip-bg);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .tooltip-container:hover .tooltip-text,
+        .tooltip-container:focus .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button:focus {
+            outline: 3px solid var(--focus-outline);
+        }
+
+        #visual-area {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Lesson: AVL Tree Self-Balancing</h1>
+    </header>
+
+    <main>
+        <section aria-labelledby="intro-heading">
+            <h2 id="intro-heading">Introduction</h2>
+            <p>An 
+                <span class="tooltip-container" tabindex="0" role="button" aria-describedby="avl-def">
+                    AVL Tree
+                    <span id="avl-def" class="tooltip-text">A self-balancing binary search tree where the heights of two child subtrees differ by at most one.</span>
+                </span> 
+                ensures that search, insertion, and deletion always take $O(\log n)$ time.
+            </p>
+            <p>The key to its efficiency is the 
+                <span class="tooltip-container" tabindex="0" role="button" aria-describedby="bf-def">
+                    Balance Factor
+                    <span id="bf-def" class="tooltip-text">Height(Left Subtree) - Height(Right Subtree). Valid values are -1, 0, or 1.</span>
+                </span>.
+            </p>
+        </section>
+
+        <section aria-labelledby="interactive-heading">
+            <h2 id="interactive-heading">Try It Out</h2>
+            <p>Click the button below to see how a rotation restores balance!</p>
+            <button id="rotate-btn" onclick="triggerRotation()">Explain Rotation</button>
+            
+            <div id="visual-area" aria-live="polite">
+                Click the button to visualize the logic.
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function triggerRotation() {
+            const area = document.getElementById('visual-area');
+            area.innerHTML = `
+                <h3>Right Rotation Example</h3>
+                <p>Imagine a tree where 3 is the root, and 2 is its child, and 1 is 2's child. This is 'Left-Heavy'.</p>
+                <p><strong>Action:</strong> Rotate 2 to the root position. Now 2 is the parent of 1 and 3. Balance restored!</p>
+            `;
+        }
+    </script>
+</body>
+</html>
